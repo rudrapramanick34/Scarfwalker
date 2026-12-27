@@ -1,7 +1,11 @@
 {
  "version": 1,
  "moved_to": null,
- "app_version_code": 2,
+ "app_version_code": 3,
+ "api": {
+  "url": "https://udiipsdcpswdmfvdlfln.supabase.co",
+  "key": "sb_publishable_EDMJbKV1_ZPvcWjwnY62jg_nSGBaz-x"
+ },
  "season_start": "2027-01-04T12:30:00Z",
  "drops": [
   {
@@ -33,7 +37,7 @@
   {
    "id": "space",
    "title": "The Edge",
-   "line": "The road runs out. Something enormous is turning in the dark. Best on an AMOLED screen.",
+   "line": "The road runs out. Something enormous is turning in the dark.",
    "phone": {
     "url": "get/scarfwalker-space-phone.jpg",
     "sha256": "5db089edda58be757051cb29137bdec14ef375d1467c92c8b2f4619cb874a384"
