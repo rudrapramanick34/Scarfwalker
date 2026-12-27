@@ -1,0 +1,47 @@
+{
+ "version": 1,
+ "moved_to": null,
+ "app_version_code": 1,
+ "season_start": "2027-01-04T12:30:00Z",
+ "drops": [
+  {
+   "id": "desert",
+   "title": "The Desert",
+   "line": "The traveler wakes on a dune, wearing a red scarf. They don't remember putting it on.",
+   "phone": {
+    "url": "get/scarfwalker-desert-phone.jpg",
+    "sha256": "c12545edfa50129aa975da248f179ae09fe6bd79768af0e1d01d93ef573dddc6"
+   },
+   "dp": {
+    "url": "get/scarfwalker-desert-dp.jpg",
+    "sha256": "2b2eecc992b0db6938508ceeef22d3efa93249a27ab9ab1852726e3d170e066c"
+   }
+  },
+  {
+   "id": "city",
+   "title": "The Drowned City",
+   "line": "Every window is lit. Nobody answers. The water only comes up to the ankles.",
+   "phone": {
+    "url": "get/scarfwalker-city-phone.jpg",
+    "sha256": "442ab21b33f99cbf1b98af4e9d34ae1e49b94f3a098750a033b53b32dca709ca"
+   },
+   "dp": {
+    "url": "get/scarfwalker-city-dp.jpg",
+    "sha256": "5eb7318e4007d40b6404d464df885d9ae0ab68e35013135e65d21174d0d602d5"
+   }
+  },
+  {
+   "id": "space",
+   "title": "The Edge",
+   "line": "The road runs out. Something enormous is turning in the dark. Best on an AMOLED screen.",
+   "phone": {
+    "url": "get/scarfwalker-space-phone.jpg",
+    "sha256": "5db089edda58be757051cb29137bdec14ef375d1467c92c8b2f4619cb874a384"
+   },
+   "dp": {
+    "url": "get/scarfwalker-space-dp.jpg",
+    "sha256": "5d9c12c4b397c440f31cf027e194735b6c87fe8fbc9d7a5687e23e364c9d8596"
+   }
+  }
+ ]
+}
