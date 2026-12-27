@@ -1,3 +1,3 @@
 User-agent: *
 Allow: /
-Sitemap: https://rudrapramanick34.github.io/scarfwalker/sitemap.xml
+Sitemap: https://rudrapramanick34.github.io/Scarfwalker/sitemap.xml
