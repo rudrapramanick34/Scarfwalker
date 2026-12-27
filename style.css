@@ -68,7 +68,7 @@ nav{display:flex;gap:28px}nav a{text-decoration:none;font-weight:600;padding-blo
 .about h3{font-size:clamp(38px,4vw,60px)}
 .about p{font-size:18px;margin-block:12px 24px;max-width:30em}
 
-.wardrobe{background:#3a1a66;color:#fff;padding-block:clamp(48px,6vw,88px)}
+.wardrobe{background:radial-gradient(60% 70% at 28% 45%,#7a1f4a,#3a1a66 75%);color:#fff;padding-block:clamp(48px,6vw,88px)}
 .spin{position:relative;aspect-ratio:1.05}
 .spin canvas{display:none;width:100%;height:100%;cursor:grab;touch-action:pan-y}.spin canvas:active{cursor:grabbing}
 .spin .still{width:min(100%,420px);margin:auto;border-radius:50%}
@@ -120,10 +120,14 @@ footer p{max-width:44em}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 
 .fork{background:var(--night,#1a0b20);color:#fff3dc;padding-block:clamp(64px,10vw,120px)}
-.roads{display:flex;flex-wrap:wrap;align-items:stretch;gap:16px;margin-block:28px}
-.roads p{flex:1 1 280px;margin:0;padding:clamp(24px,4vw,44px);border-radius:6px;background:#3a1a66;font:800 clamp(28px,3.6vw,46px)/1.05 Shoulders,sans-serif;text-wrap:balance}
-.roads p+span+p{background:#7a1a2c}
-.roads span{align-self:center;font-weight:700}
+.roads{display:flex;align-items:stretch;gap:clamp(12px,2vw,28px);margin-block:28px;max-width:860px}
+.roads a{flex:1;display:block;text-decoration:none;border-radius:8px;overflow:hidden;background:#3a1a66;transition:transform .25s}
+.roads span+a{background:#7a1a2c}
+.roads img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;object-position:50% 78%}
+.roads img[hidden]{display:none}
+.roads b{display:block;padding:16px clamp(12px,2vw,24px) 20px;font:850 clamp(22px,2.8vw,38px)/1.02 Shoulders,Impact,sans-serif;text-wrap:balance}
+.roads a:hover{transform:translateY(-4px)}
+.roads span{font-weight:700;align-self:center}
 .today{background:#2a0f3a;color:#fff3dc;padding-block:clamp(56px,8vw,100px)}
 .today[hidden]{display:none}
 .today .frame{max-width:300px;margin-inline:auto;border:8px solid #0a0510;border-radius:36px;overflow:hidden}
@@ -131,4 +135,7 @@ footer p{max-width:44em}
 .today .tag{font-weight:700;margin:0}
 .today button.btn{border-width:2px;cursor:pointer}
 .fork .row{margin-block:22px 14px}
-@media(max-width:640px){.roads{flex-direction:column;gap:10px}.roads p{flex:none}}
+.wardrobe[data-on=blue]{background:radial-gradient(60% 70% at 28% 45%,#1f3fa0,#3a1a66 75%)}
+.wardrobe[data-on=gold]{background:radial-gradient(60% 70% at 28% 45%,#8a5212,#3a1a66 75%)}
+.wardrobe[data-on=black]{background:radial-gradient(60% 70% at 28% 45%,#1a1030,#3a1a66 75%)}
+.dye button[aria-pressed=true]::before{box-shadow:0 0 0 2px #fff,0 0 16px 5px var(--c)}

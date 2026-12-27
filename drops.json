@@ -1,7 +1,7 @@
 {
  "version": 1,
  "moved_to": null,
- "app_version_code": 3,
+ "app_version_code": 4,
  "api": {
   "url": "https://udiipsdcpswdmfvdlfln.supabase.co",
   "key": "sb_publishable_EDMJbKV1_ZPvcWjwnY62jg_nSGBaz-x"
@@ -14,11 +14,11 @@
    "line": "The traveler wakes on a dune, wearing a red scarf. They don't remember putting it on.",
    "phone": {
     "url": "get/scarfwalker-desert-phone.jpg",
-    "sha256": "c12545edfa50129aa975da248f179ae09fe6bd79768af0e1d01d93ef573dddc6"
+    "sha256": "2e909c7b8585c76e09a97de9bc774da4d8b80800a68bfcf567bdccc76b2a4b93"
    },
    "dp": {
     "url": "get/scarfwalker-desert-dp.jpg",
-    "sha256": "2b2eecc992b0db6938508ceeef22d3efa93249a27ab9ab1852726e3d170e066c"
+    "sha256": "09aad3ac633f588127e37105d63537b8378b8b831fcc641ee05f105a522427a0"
    }
   },
   {
@@ -27,11 +27,11 @@
    "line": "Every window is lit. Nobody answers. The water only comes up to the ankles.",
    "phone": {
     "url": "get/scarfwalker-city-phone.jpg",
-    "sha256": "442ab21b33f99cbf1b98af4e9d34ae1e49b94f3a098750a033b53b32dca709ca"
+    "sha256": "302dd392a5641e91a5c62390af762908847d12a5294850ef3f9839834cd699da"
    },
    "dp": {
     "url": "get/scarfwalker-city-dp.jpg",
-    "sha256": "5eb7318e4007d40b6404d464df885d9ae0ab68e35013135e65d21174d0d602d5"
+    "sha256": "75115be2a203afcce842495c9972e2a7360250a35b591c03faed8f317ad78844"
    }
   },
   {
@@ -40,11 +40,11 @@
    "line": "The road runs out. Something enormous is turning in the dark.",
    "phone": {
     "url": "get/scarfwalker-space-phone.jpg",
-    "sha256": "5db089edda58be757051cb29137bdec14ef375d1467c92c8b2f4619cb874a384"
+    "sha256": "081e5cfe02c621501f615b841e5e691bcff5e6527f36d773e31e697185a92dcd"
    },
    "dp": {
     "url": "get/scarfwalker-space-dp.jpg",
-    "sha256": "5d9c12c4b397c440f31cf027e194735b6c87fe8fbc9d7a5687e23e364c9d8596"
+    "sha256": "1d45bcb20c33a2ca26f2171c2ccb3f54d81378e1e2e7e787375b7996344388ff"
    }
   }
  ]

@@ -14,6 +14,19 @@ if (clock) {
   if (when) when.textContent = new Date(start).toLocaleString("en", { weekday: "long", day: "numeric", month: "long", hour: "numeric", minute: "2-digit" }) + ", your time";
 }
 
+// Plain totals only: which button, which wallpaper, which kind of site sent you. No cookie, no id. Off when the browser asks not to be tracked.
+const home = document.querySelector("#today"), quiet = navigator.globalPrivacyControl || navigator.doNotTrack === "1" || /^(localhost|127\.)/.test(location.hostname);
+const count = (k, w, x) => { if (!home || quiet) return; const e = { k }; if (w) e.w = w; if (x) e.x = x; fetch(home.dataset.api + "/rest/v1/rpc/log", { method: "POST", keepalive: true, headers: { apikey: home.dataset.key, "Content-Type": "application/json" }, body: JSON.stringify({ src: "site", info: { l: (navigator.language || "").slice(0, 2).toLowerCase(), v: "" }, events: [e] }) }).catch(() => {}); };
+if (home) {
+  const r = document.referrer, tag = new URLSearchParams(location.search).get("from") || "", known = ["instagram", "youtube", "facebook", "reddit", "pinterest", "threads", "whatsapp", "google", "bing"];
+  if (!r.startsWith(location.origin)) { let host = ""; try { host = new URL(r).hostname; } catch {} count("visit", null, known.find(n => n === tag.toLowerCase()) || known.find(n => host.includes(n)) || (host ? "other site" : "direct")); }
+  document.addEventListener("click", ev => {
+    const a = ev.target.closest("a[download],[data-scarf],[data-get]"); if (!a) return;
+    if (a.dataset.scarf) return count("scarf_try", null, a.dataset.scarf); if (a.dataset.get) return count("download", home.dataset.world, a.dataset.get);
+    if (a.href.endsWith(".apk")) return count("get_app"); const m = a.href.match(/scarfwalker-([a-z]+)-(phone|desktop|dp)\.jpg$/); if (m) count("download", m[1], m[2]);
+  });
+}
+
 // Live season: today's world and tomorrow's two roads. Pictures arrive locked; the server hands out a key only when a world is released.
 const today = document.querySelector("#today");
 if (today) (async () => {
@@ -21,20 +34,24 @@ if (today) (async () => {
   const r = await fetch(api + "/rest/v1/rpc/season", { method: "POST", headers: { apikey: key, "Content-Type": "application/json" }, body: "{}" });
   if (!r.ok) return;
   const s = await r.json();
+  const unlock = async (file, hex) => {
+    const box = new Uint8Array(await (await fetch(`road/${file}.bin`)).arrayBuffer());
+    const k = await crypto.subtle.importKey("raw", Uint8Array.from(hex.match(/../g), h => parseInt(h, 16)), "AES-GCM", false, ["decrypt"]);
+    return URL.createObjectURL(new Blob([await crypto.subtle.decrypt({ name: "AES-GCM", iv: box.slice(0, 12) }, k, box.slice(12))], { type: "image/jpeg" }));
+  };
   if (s.poll) {
-    $("[data-a]").textContent = s.poll.a; $("[data-b]").textContent = s.poll.b;
+    for (const p of ["a", "b"]) {
+      const card = $(`[data-${p}]`); $("b", card).textContent = s.poll[p]; const peek = s.poll["peek_" + p]; if (!peek) continue;
+      unlock(peek.file, peek.key).then(u => { const i = $("img", card); i.src = u; i.alt = "Preview: " + s.poll[p]; i.hidden = false; }).catch(() => {});
+    }
     const end = new Date(s.poll.closes).toLocaleString("en", { weekday: "long", hour: "numeric", minute: "2-digit" });
     $("[data-poll]").textContent = `The road with the most votes becomes ${s.poll.day === 1 ? "the first wallpaper of Season 1" : "the next wallpaper"}. The other is never released. Voting closes ${end}, your time.`;
   }
   const w = s.worlds[s.worlds.length - 1];
   if (!w) return;
-  const open = async kind => {
-    const box = new Uint8Array(await (await fetch(`road/${w.files[kind]}.bin`)).arrayBuffer());
-    const k = await crypto.subtle.importKey("raw", Uint8Array.from(w.key.match(/../g), h => parseInt(h, 16)), "AES-GCM", false, ["decrypt"]);
-    return URL.createObjectURL(new Blob([await crypto.subtle.decrypt({ name: "AES-GCM", iv: box.slice(0, 12) }, k, box.slice(12))], { type: "image/jpeg" }));
-  };
+  const open = kind => unlock(w.files[kind], w.key);
   $(".tag", today).textContent = `Season 1, day ${w.day}`; $("h2", today).textContent = w.title; $(".line", today).textContent = w.line;
-  const img = $("img", today); img.alt = w.title; img.src = await open("phone"); today.hidden = false;
+  const img = $("img", today); img.alt = w.title; img.src = await open("phone"); today.dataset.world = w.id; today.hidden = false;
   const note = $("[data-note]", today);
   today.querySelectorAll("[data-get]").forEach(b => b.addEventListener("click", async () => {
     note.textContent = "Getting your wallpaper\u2026";
