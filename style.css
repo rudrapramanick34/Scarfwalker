@@ -139,3 +139,12 @@ footer p{max-width:44em}
 .wardrobe[data-on=gold]{background:radial-gradient(60% 70% at 28% 45%,#8a5212,#3a1a66 75%)}
 .wardrobe[data-on=black]{background:radial-gradient(60% 70% at 28% 45%,#1a1030,#3a1a66 75%)}
 .dye button[aria-pressed=true]::before{box-shadow:0 0 0 2px #fff,0 0 16px 5px var(--c)}
+
+.app>.txt{padding-block:clamp(56px,7vw,104px)}
+.gets{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(24px,4vw,64px);margin-top:36px}
+.gets article{border-top:4px solid var(--ink);padding-top:18px;display:flex;flex-direction:column;align-items:flex-start}
+.gets .mine{border-color:var(--scarf)}
+.gets p{margin-block:10px 20px}.gets details{width:100%;border-color:#200d1f55;margin-top:10px}.gets summary{font-size:17px;padding-block:12px}.gets .btn{margin-top:auto}
+.app .btn{background:var(--ink)}.gets .mine .btn{background:var(--scarf)}
+.app>.txt>.small{margin-top:30px}
+@media(max-width:900px){.gets{grid-template-columns:1fr;gap:34px}.gets .btn{margin-top:0;width:100%}}

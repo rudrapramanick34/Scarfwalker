@@ -21,9 +21,9 @@ if (home) {
   const r = document.referrer, tag = new URLSearchParams(location.search).get("from") || "", known = ["instagram", "youtube", "facebook", "reddit", "pinterest", "threads", "whatsapp", "google", "bing"];
   if (!r.startsWith(location.origin)) { let host = ""; try { host = new URL(r).hostname; } catch {} count("visit", null, known.find(n => n === tag.toLowerCase()) || known.find(n => host.includes(n)) || (host ? "other site" : "direct")); }
   document.addEventListener("click", ev => {
-    const a = ev.target.closest("a[download],[data-scarf],[data-get]"); if (!a) return;
-    if (a.dataset.scarf) return count("scarf_try", null, a.dataset.scarf); if (a.dataset.get) return count("download", home.dataset.world, a.dataset.get);
-    if (a.href.endsWith(".apk")) return count("get_app"); const m = a.href.match(/scarfwalker-([a-z]+)-(phone|desktop|dp)\.jpg$/); if (m) count("download", m[1], m[2]);
+    const a = ev.target.closest("a[download],a[href='walk/'],[data-scarf],[data-get]"); if (!a) return;
+    if (a.getAttribute("href") === "walk/") return count("get_app", null, "iphone"); if (a.dataset.scarf) return count("scarf_try", null, a.dataset.scarf); if (a.dataset.get) return count("download", home.dataset.world, a.dataset.get);
+    if (/\.(apk|exe)$/.test(a.href)) return count("get_app", null, a.href.endsWith("exe") ? "windows" : "android"); const m = a.href.match(/scarfwalker-([a-z]+)-(phone|desktop|dp)\.jpg$/); if (m) count("download", m[1], m[2]);
   });
 }
 
@@ -59,3 +59,7 @@ if (today) (async () => {
     catch { note.textContent = "That didn't work. Check your connection and try again."; }
   }));
 })().catch(() => {});
+
+// Put the app for this device first.
+const mine = /Android/.test(navigator.userAgent) ? "android" : /iPhone|iPad/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1) ? "iphone" : /Windows/.test(navigator.userAgent) ? "windows" : "", card = mine && document.querySelector(`[data-os=${mine}]`);
+if (card) { card.parentNode.prepend(card); card.classList.add("mine"); }

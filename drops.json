@@ -1,7 +1,8 @@
 {
  "version": 1,
  "moved_to": null,
- "app_version_code": 4,
+ "app_version_code": 5,
+ "windows_version": "1.0.0",
  "api": {
   "url": "https://udiipsdcpswdmfvdlfln.supabase.co",
   "key": "sb_publishable_EDMJbKV1_ZPvcWjwnY62jg_nSGBaz-x"
@@ -19,6 +20,10 @@
    "dp": {
     "url": "get/scarfwalker-desert-dp.jpg",
     "sha256": "09aad3ac633f588127e37105d63537b8378b8b831fcc641ee05f105a522427a0"
+   },
+   "desktop": {
+    "url": "get/scarfwalker-desert-desktop.jpg",
+    "sha256": "45eb35f1f125d62f9fc98d2fdb3a283287d62164123c9307415fdd785780cfc5"
    }
   },
   {
@@ -32,6 +37,10 @@
    "dp": {
     "url": "get/scarfwalker-city-dp.jpg",
     "sha256": "75115be2a203afcce842495c9972e2a7360250a35b591c03faed8f317ad78844"
+   },
+   "desktop": {
+    "url": "get/scarfwalker-city-desktop.jpg",
+    "sha256": "112810e8a1b10ba0ddc365ea764781057366cbbcaeb6d72e636d5efceb698fc5"
    }
   },
   {
@@ -45,6 +54,10 @@
    "dp": {
     "url": "get/scarfwalker-space-dp.jpg",
     "sha256": "1d45bcb20c33a2ca26f2171c2ccb3f54d81378e1e2e7e787375b7996344388ff"
+   },
+   "desktop": {
+    "url": "get/scarfwalker-space-desktop.jpg",
+    "sha256": "e4cdd57be77746c7575e62be1d6946337ed10ed2958eeb4c85db2da06c417026"
    }
   }
  ]
